@@ -1,0 +1,32 @@
+{:id :nostr
+ :name "Nostr"
+ :author "Paradise Chat"
+ :description "Official Nostr & Concord protocol engine."
+ :module-id :engine-nostr
+ :version "0.1.0"
+ :deps-sym paradise/nostr-engine
+ :config-key "nostr"
+ :path "engine-nostr.js"
+ :i18n "./i18n-nostr.edn"
+ :shadow-module {:entries [paradise.engine.nostr.core]
+                 :web-worker true
+                 :depends-on #{:engine}
+                 :exports {init paradise.engine.nostr.core/bootstrap}}
+ :engine-config
+ {:login
+  {:fields
+   [{:id      :relays
+     :label   "Bootstrap Relays"
+     :type    :text
+     :default "wss://relay.damus.io, wss://nos.lol, wss://relay.primal.net"}
+    {:id    :nsec
+     :label "Secret Key (nsec1..., hex, or bunker://)"
+     :type  :password}
+    {:id        :qr-login
+     :label     "Log in with QR Code (Nostr Connect)"
+     :type      :action
+     :action-id :qr-login
+     :platforms [:desktop]}]
+   :register {:prompt    "New to Nostr? "
+              :label     "Create New Identity"
+              :action-id :register}}}}

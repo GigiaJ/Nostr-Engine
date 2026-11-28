@@ -1,0 +1,122 @@
+{:en
+ {:container
+  {:search
+   {:placeholder "Search channel..."
+    :placeholder-all "Search all channels..."
+    :scope-room "This Channel"
+    :scope-all "All Channels"}
+   :threads
+   {:empty-hint "Start a thread from any note in this channel to keep side conversations organized."}
+   :timeline
+   {:no-room "Select a channel or feed to start chatting."}
+   :header
+   {:room-chat "Channel Chat"}}
+
+  :creation
+  {:room
+   {:modal-title "Create Channel"
+    :name-label "Channel Name"
+    :name-placeholder "e.g. general"
+    :type-label "Channel Type"
+    :type-chat "Chat Channel"
+    :type-forum "Forum Channel"
+    :topic-label "Channel Topic"
+    :encryption-label "Private Channel Encryption"}
+   :space
+   {:modal-title "Create Community"
+    :name-label "Community Name"
+    :name-placeholder "e.g. Nostr Builders"
+    :topic-label "About Community"
+    :encryption-label "Private Concord Community"}}
+
+  :composer
+  {:emotes
+   {:no-emotes "No custom emojis found for this community."}}
+
+  :invites
+  {:empty-rooms "No communities or channels found."
+   :add-by-alias-rooms "Add community or channel by ID"
+   :space "Community"
+   :room "Channel"
+   :placeholder-users "Search or enter npub / pubkey..."
+   :placeholder-rooms "Search for a Community or Channel..."}
+
+  :navigation
+  {:actions
+   {:create-room "Create Channel"
+    :create-space "Create Community"
+    :duplicate-room "Duplicate Channel"
+    :delete-space "Delete Community"
+    :delete-room "Delete Channel"
+    :leave-space "Leave Community"
+    :leave-room "Leave Channel"
+    :join-space "Join Community"
+    :join-room "Join Channel"
+    :invite-here "Invite to Channel"
+    :invite-to "Invite to Community"}
+   :room-list
+   {:room-settings "Channel Settings"
+    :empty-states {:no-rooms "No channels here..."}}
+   :spaces
+   {:bar {:create-group "Create New Community Folder..."
+          :edit-group "Edit Community Folder..."
+          :ungroup "Ungroup Communities"
+          :modal-create-title "Create Community Folder"
+          :modal-edit-title "Edit Community Folder"
+          :group-name-label "Folder Name"
+          :group-name-placeholder "e.g. Relays & Dev"
+          :group-spaces-label "Included Communities"
+          :no-spaces "No communities available."
+          :create "Create Folder"}}}
+
+  :quick-switcher
+  {:placeholder "Jump to a channel or community..."
+   :empty "No channels found."}
+
+  :settings
+  {:accounts
+   {:description "Switch between your active Nostr identities or add a new one."}
+   :advanced
+   {:search-status-active "%1 notes indexed • %2/%3 channels scanned"}
+   :emotes
+   {:target-server "Community"
+    :no-servers "Join or create a community to manage custom emojis."}
+   :profile
+   {:username-label "Nostr Handle"
+    :username-placeholder "username"
+    :nip05-label "NIP-05 Verification"
+    :nip05-placeholder "name@example.com"
+    :avatar-url-label "Avatar URL"
+    :avatar-url-placeholder "https://example.com/avatar.png"
+    :banner-url-label "Banner URL"
+    :banner-url-placeholder "https://example.com/banner.png"}}
+
+  :room-settings
+  {:space-title "Community Settings"
+   :room-title "Channel Settings"
+   :overview-space-desc "Configure this community's name, about text, and icon."
+   :overview-room-desc "Configure this channel's name and topic."
+   :roles-desc "Define named role badges and governance levels for this community."
+   :permissions-desc "Manage cryptographic channel privacy, key epochs, and active relays."
+   :emotes-desc "Upload and manage custom NIP-30 emojis for this community."
+   :roles
+   {:lead "Define named role badges and governance tiers for this community."
+    :power-level-label "Governance Level"}
+   :perms
+   {:lead "Manage cryptographic channel privacy, key epochs, and active relays."
+    :power-prefix "Tier %1"}
+   :nostr
+   {:preset-member "Member (0)"
+    :preset-vip "Trusted (25)"
+    :preset-mod "Moderator (50)"
+    :preset-admin "Admin (100)"
+    :concord-security-heading "Concord Channel Security"
+    :private-channel-title "Private Channel Encryption"
+    :private-channel-desc "Isolate this channel with a dedicated symmetric key rather than the shared community root."
+    :key-epoch-title "Key Epoch: %1"
+    :key-epoch-desc-on "Rotate the private channel key to revoke forward access for removed keys."
+    :key-epoch-desc-off "Enable Private Channel Encryption above to manage independent channel keys."
+    :rotate-key "Rotate Key"
+    :relays-heading "Active Relays & Capability Model"
+    :concord-relays-desc "Concord communities enforce write and read access cryptographically through plane keypairs and NIP-42 relay authentication."
+    :nostr-relays-desc "Nostr communities use signed events, NIP-78 role metadata, and NIP-51 mute lists across the relays below."}}}}
