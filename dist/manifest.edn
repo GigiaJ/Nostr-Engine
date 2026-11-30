@@ -14,14 +14,18 @@
                  :exports {init paradise.engine.nostr.core/bootstrap}}
  :engine-config
  {:login
-  {:fields
-   [{:id      :relays
-     :label   "Bootstrap Relays"
-     :type    :text
-     :default "wss://relay.damus.io, wss://nos.lol, wss://relay.primal.net"}
-    {:id    :nsec
-     :label "Secret Key (nsec1..., hex, or bunker://)"
-     :type  :password}
+  {:username-hint "nostr"
+   :fields
+   [{:id           :relays
+     :label        "Bootstrap Relays"
+     :type         :text
+     :autocomplete "url"
+     :input-mode   "url"
+     :default      "wss://relay.damus.io, wss://nos.lol, wss://relay.primal.net"}
+    {:id           :nsec
+     :label        "Secret Key (nsec1..., hex, or bunker://)"
+     :type         :password
+     :autocomplete "current-password"}
     {:id        :qr-login
      :label     "Log in with QR Code (Nostr Connect)"
      :type      :action
