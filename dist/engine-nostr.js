@@ -106031,7 +106031,7 @@ paradise.engine.nostr.rooms.ensure_dm_peer_BANG_.cljs$core$IFn$_invoke$arity$var
   b2 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(b2, 0, null);
   b2 = cljs.core.__destructure_map(b2);
   var c2 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(b2, cljs$cst$983$ts), d = cljs.core.get.cljs$core$IFn$_invoke$arity$2(b2, cljs$cst$1430$preview), g = cljs.core.get.cljs$core$IFn$_invoke$arity$2(b2, cljs$cst$2062$increment_unread_QMARK_), l = cljs.core.get.cljs$core$IFn$_invoke$arity$2(b2, cljs$cst$2043$trusted_QMARK_), h = clojure.string.lower_case(cljs.core.str.cljs$core$IFn$_invoke$arity$1(a2));
-  return paradise.engine.nostr.crypto.hex_64_QMARK_(h) && cljs.core.not(paradise.engine.nostr.state.blocked_pubkey_QMARK_(h)) ? (cljs.core.truth_(l) && cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(paradise.engine.nostr.state._BANG_dismissed_dm_peers, cljs.core.dissoc, h), cljs.core.not(l) && cljs.core.contains_QMARK_(cljs.core.deref(paradise.engine.nostr.state._BANG_dismissed_dm_peers), h) || (cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(paradise.engine.nostr.state._BANG_dm_peers, function(f) {
+  return paradise.engine.nostr.crypto.hex_64_QMARK_(h) && cljs.core.not(paradise.engine.nostr.state.blocked_pubkey_QMARK_(h)) ? (cljs.core.truth_(l) && cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(paradise.engine.nostr.state._BANG_dismissed_dm_peers, cljs.core.disj, h), cljs.core.not(l) && cljs.core.contains_QMARK_(cljs.core.deref(paradise.engine.nostr.state._BANG_dismissed_dm_peers), h) || (cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(paradise.engine.nostr.state._BANG_dm_peers, function(f) {
     var e = cljs.core.get.cljs$core$IFn$_invoke$arity$3(
       f,
       h,
@@ -114308,7 +114308,7 @@ paradise.engine.nostr.timeline.persist_read_markers_BANG_ = function() {
       }), function(g) {
         return taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.timeline", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/timeline.cljs", 421, 24, cljs$cst$1917$p, cljs$cst$1828$auto, new cljs.core.Delay(function() {
           return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, ["Failed to persist Nostr read markers:", g], null);
-        }, null), null, 14, null, null, null);
+        }, null), null, 10, null, null, null);
       });
     }
   }
@@ -115208,8 +115208,8 @@ paradise.engine.nostr.timeline.ingest_dm_event_BANG_ = function(a2) {
           var d = cljs.core.__destructure_map(c2), g = cljs.core.get.cljs$core$IFn$_invoke$arity$2(d, cljs$cst$1962$peer_pubkey), l = cljs.core.get.cljs$core$IFn$_invoke$arity$2(d, cljs$cst$2343$entry);
           if (cljs.core.truth_(paradise.engine.nostr.state.blocked_pubkey_QMARK_(g))) return null;
           d = (function() {
-            var p = cljs$cst$1942$pubkey.cljs$core$IFn$_invoke$arity$1(cljs.core.deref(paradise.engine.nostr.state._BANG_session));
-            return null == p ? null : clojure.string.lower_case(p);
+            var n = cljs$cst$1942$pubkey.cljs$core$IFn$_invoke$arity$1(cljs.core.deref(paradise.engine.nostr.state._BANG_session));
+            return null == n ? null : clojure.string.lower_case(n);
           })();
           var h = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(cljs$cst$1942$pubkey.cljs$core$IFn$_invoke$arity$1(l), d), f = paradise.engine.nostr.rooms.peer__GT_dm_room_id(g);
           d = cljs.core.seq(cljs.core.get.cljs$core$IFn$_invoke$arity$2(
@@ -115217,16 +115217,18 @@ paradise.engine.nostr.timeline.ingest_dm_event_BANG_ = function(a2) {
             f
           ));
           var e = null != cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(paradise.engine.nostr.state._BANG_raw_events), new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [f, cljs$cst$505$id.cljs$core$IFn$_invoke$arity$1(l)], null)), k = paradise.engine.nostr.timeline.read_marker_ts(f), m = cljs.core.long$((function() {
-            var p = cljs$cst$983$ts.cljs$core$IFn$_invoke$arity$1(l);
-            return cljs.core.truth_(p) ? p : 0;
+            var n = cljs$cst$983$ts.cljs$core$IFn$_invoke$arity$1(l);
+            return cljs.core.truth_(n) ? n : 0;
           })());
           d = !e && cljs.core.not(d) && !h && (0 === k || m > k);
-          var n = paradise.engine.nostr.timeline.summarize_nostr_content(cljs$cst$992$content.cljs$core$IFn$_invoke$arity$1(l));
-          cljs.core.truth_(n) && paradise.engine.nostr.rooms.ensure_dm_peer_BANG_.cljs$core$IFn$_invoke$arity$variadic(g, cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentArrayMap(null, 4, [cljs$cst$983$ts, cljs$cst$983$ts.cljs$core$IFn$_invoke$arity$1(l), cljs$cst$1430$preview, n, cljs$cst$2062$increment_unread_QMARK_, d, cljs$cst$2043$trusted_QMARK_, h], null)], 0));
+          paradise.engine.nostr.rooms.ensure_dm_peer_BANG_.cljs$core$IFn$_invoke$arity$variadic(
+            g,
+            cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentArrayMap(null, 4, [cljs$cst$983$ts, cljs$cst$983$ts.cljs$core$IFn$_invoke$arity$1(l), cljs$cst$1430$preview, paradise.engine.nostr.timeline.summarize_nostr_content(cljs$cst$992$content.cljs$core$IFn$_invoke$arity$1(l)), cljs$cst$2062$increment_unread_QMARK_, d, cljs$cst$2043$trusted_QMARK_, h], null)], 0)
+          );
           paradise.engine.nostr.timeline.upsert_timeline_entry_BANG_.cljs$core$IFn$_invoke$arity$2(f, l);
           cljs.core.truth_((function() {
-            var p = cljs.core.deref(paradise.engine.nostr.state._BANG_dm_inbox_live_QMARK_);
-            return cljs.core.truth_(p) ? !e && !h && (0 === k || m > k) && cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(paradise.engine.nostr.rooms.effective_room_notif_mode(f, null), cljs$cst$217$mute) : p;
+            var n = cljs.core.deref(paradise.engine.nostr.state._BANG_dm_inbox_live_QMARK_);
+            return cljs.core.truth_(n) ? !e && !h && (0 === k || m > k) && cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(paradise.engine.nostr.rooms.effective_room_notif_mode(f, null), cljs$cst$217$mute) : n;
           })()) && (d = paradise.engine.nostr.timeline.summarize_nostr_content(cljs$cst$992$content.cljs$core$IFn$_invoke$arity$1(l)), cljs.core.truth_(d) && (g = paradise.engine.nostr.profiles.resolve_cached_profile(g), paradise.engine.binding.emit_BANG_(cljs$cst$2061$nostr, cljs.core.PersistentHashMap.fromArrays([
             cljs$cst$1219$event_id,
             cljs$cst$749$avatar_url,
@@ -115239,11 +115241,11 @@ paradise.engine.nostr.timeline.ingest_dm_event_BANG_ = function(a2) {
             cljs$cst$315$body,
             cljs$cst$921$is_dm_QMARK_
           ], [(function() {
-            var p = cljs$cst$505$id.cljs$core$IFn$_invoke$arity$1(l);
-            return null == p ? null : cljs.core.str.cljs$core$IFn$_invoke$arity$1(p);
+            var n = cljs$cst$505$id.cljs$core$IFn$_invoke$arity$1(l);
+            return null == n ? null : cljs.core.str.cljs$core$IFn$_invoke$arity$1(n);
           })(), cljs$cst$878$avatar.cljs$core$IFn$_invoke$arity$1(g), "in-app-notification", true, cljs$cst$1020$display_name.cljs$core$IFn$_invoke$arity$1(g), (function() {
-            var p = 0 < m ? m : null;
-            return cljs.core.truth_(p) ? p : Date.now();
+            var n = 0 < m ? m : null;
+            return cljs.core.truth_(n) ? n : Date.now();
           })(), f, cljs$cst$1020$display_name.cljs$core$IFn$_invoke$arity$1(g), d, true]))));
           return l;
         }
@@ -115251,6 +115253,16 @@ paradise.engine.nostr.timeline.ingest_dm_event_BANG_ = function(a2) {
       })());
     });
   }), function(b2) {
+    taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.timeline", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/timeline.cljs", 966, 18, cljs$cst$1917$p, cljs$cst$1828$auto, new cljs.core.Delay(function() {
+      return new cljs.core.PersistentVector(
+        null,
+        2,
+        5,
+        cljs.core.PersistentVector.EMPTY_NODE,
+        ["Failed to ingest Nostr DM event:", b2],
+        null
+      );
+    }, null), null, 11, null, null, null);
     return null;
   });
 };
@@ -116055,13 +116067,13 @@ paradise.engine.nostr.timeline.handle_boot_timeline = function(a2) {
             cljs$cst$236$error,
             "paradise.engine.nostr.timeline",
             "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/timeline.cljs",
-            1357,
+            1358,
             13,
             cljs$cst$1917$p,
             cljs$cst$1828$auto,
             wa,
             null,
-            15,
+            12,
             null,
             null,
             null
@@ -117121,13 +117133,13 @@ paradise.engine.nostr.timeline.handle_paginate_timeline = function(a2) {
             cljs$cst$236$error,
             "paradise.engine.nostr.timeline",
             "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/timeline.cljs",
-            1434,
+            1435,
             19,
             cljs$cst$1917$p,
             cljs$cst$1828$auto,
             rb,
             null,
-            16,
+            13,
             null,
             null,
             null
@@ -121685,14 +121697,26 @@ paradise.engine.nostr.composer.send_dm_message_BANG_ = function(a2, b2, c2) {
               var x = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [paradise.engine.nostr.relays.publish_event_BANG_(p, f, new cljs.core.PersistentArrayMap(null, 1, [cljs$cst$1990$auth_sk, h], null))], null);
               return cljs.core.truth_(n) ? cljs.core.conj.cljs$core$IFn$_invoke$arity$2(x, paradise.engine.nostr.relays.publish_event_BANG_(n, u, new cljs.core.PersistentArrayMap(null, 1, [cljs$cst$1990$auth_sk, h], null))) : x;
             })())), function(x) {
-              return promesa.protocols._mcat(promesa.protocols._promise((function() {
-                var y = paradise.engine.nostr.timeline.summarize_nostr_content(b2);
-                return cljs.core.truth_(y) ? paradise.engine.nostr.rooms.ensure_dm_peer_BANG_.cljs$core$IFn$_invoke$arity$variadic(d, cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentArrayMap(null, 3, [cljs$cst$983$ts, e, cljs$cst$1430$preview, y, cljs$cst$2043$trusted_QMARK_, true], null)], 0)) : null;
-              })()), function(y) {
-                return promesa.protocols._mcat(promesa.protocols._promise(paradise.engine.nostr.timeline.upsert_timeline_entry_BANG_.cljs$core$IFn$_invoke$arity$2(
-                  a2,
-                  new cljs.core.PersistentArrayMap(null, 7, [cljs$cst$505$id, t, cljs$cst$1942$pubkey, clojure.string.lower_case(l), cljs$cst$992$content, b2, cljs$cst$983$ts, 1e3 * r, cljs$cst$1956$created_at, r, cljs$cst$2344$wire_created_at, r, cljs$cst$2327$reply_id, c2], null)
-                )), function(w) {
+              return promesa.protocols._mcat(promesa.protocols._promise(paradise.engine.nostr.rooms.ensure_dm_peer_BANG_.cljs$core$IFn$_invoke$arity$variadic(
+                d,
+                cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentArrayMap(null, 3, [cljs$cst$983$ts, e, cljs$cst$1430$preview, paradise.engine.nostr.timeline.summarize_nostr_content(b2), cljs$cst$2043$trusted_QMARK_, true], null)], 0)
+              )), function(y) {
+                return promesa.protocols._mcat(promesa.protocols._promise(paradise.engine.nostr.timeline.upsert_timeline_entry_BANG_.cljs$core$IFn$_invoke$arity$2(a2, new cljs.core.PersistentArrayMap(null, 7, [
+                  cljs$cst$505$id,
+                  t,
+                  cljs$cst$1942$pubkey,
+                  clojure.string.lower_case(l),
+                  cljs$cst$992$content,
+                  b2,
+                  cljs$cst$983$ts,
+                  1e3 * r,
+                  cljs$cst$1956$created_at,
+                  r,
+                  cljs$cst$2344$wire_created_at,
+                  r,
+                  cljs$cst$2327$reply_id,
+                  c2
+                ], null))), function(w) {
                   return promesa.protocols._promise(t);
                 });
               });
@@ -130403,8 +130427,8 @@ paradise.engine.nostr.settings.handle_fetch_room_members = function(a2) {
         if (7 === f) return f = h[7], h[2] = f, h[1] = 8, cljs$cst$193$recur;
         if (20 === f) {
           var e = h[8], k = h[9], m = h[11], n = h[12], p = h[13], q = h[15];
-          f = h[16];
-          var r = h[17], t = paradise.engine.nostr.settings.merged_nostr_roles(e);
+          f = h[17];
+          var r = h[18], t = paradise.engine.nostr.settings.merged_nostr_roles(e);
           e = cljs.core.PersistentHashMap.EMPTY;
           m = /* @__PURE__ */ (function() {
             return function(w) {
@@ -130457,10 +130481,10 @@ paradise.engine.nostr.settings.handle_fetch_room_members = function(a2) {
           return cljs.core.async.impl.ioc_helpers.return_chan(h, f);
         }
         if (27 === f) return f = h[2], h[2] = f, h[1] = 20, cljs$cst$193$recur;
-        if (1 === f) return f = paradise.engine.nostr.settings.resolve_nostr_scope(b2), f = cljs.core.__destructure_map(f), k = cljs.core.get.cljs$core$IFn$_invoke$arity$2(f, cljs$cst$2404$rid), e = cljs.core.get.cljs$core$IFn$_invoke$arity$2(f, cljs$cst$1208$space_id), t = paradise.engine.nostr.settings.ensure_space_gov_BANG_(e), t = cljs.core.async.interop.p__GT_c(t), h[18] = f, h[9] = k, h[20] = e, cljs.core.async.impl.ioc_helpers.take_BANG_(h, 2, t);
+        if (1 === f) return f = paradise.engine.nostr.settings.resolve_nostr_scope(b2), f = cljs.core.__destructure_map(f), k = cljs.core.get.cljs$core$IFn$_invoke$arity$2(f, cljs$cst$2404$rid), e = cljs.core.get.cljs$core$IFn$_invoke$arity$2(f, cljs$cst$1208$space_id), t = paradise.engine.nostr.settings.ensure_space_gov_BANG_(e), t = cljs.core.async.interop.p__GT_c(t), h[16] = f, h[9] = k, h[20] = e, cljs.core.async.impl.ioc_helpers.take_BANG_(h, 2, t);
         if (24 === f) return f = h[2], cljs.core.truth_(f) ? h[1] = 25 : h[1] = 26, cljs$cst$193$recur;
         if (4 === f) return f = h[21], h[2] = f, h[1] = 5, cljs$cst$193$recur;
-        if (15 === f) return k = h[9], e = h[8], m = h[11], n = h[12], p = h[13], q = h[15], r = h[17], f = /* @__PURE__ */ (function() {
+        if (15 === f) return k = h[9], e = h[8], m = h[11], n = h[12], p = h[13], q = h[15], r = h[18], f = /* @__PURE__ */ (function() {
           var w = k;
           return function(D) {
             return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(cljs$cst$1208$space_id.cljs$core$IFn$_invoke$arity$1(D), w);
@@ -130478,8 +130502,8 @@ paradise.engine.nostr.settings.handle_fetch_room_members = function(a2) {
           n = h[12];
           p = h[13];
           q = h[15];
-          r = h[17];
-          f = h[16];
+          r = h[18];
+          f = h[17];
           f = h[2];
           e = /* @__PURE__ */ (function() {
             return function(w) {
@@ -130517,15 +130541,15 @@ paradise.engine.nostr.settings.handle_fetch_room_members = function(a2) {
           h[14] = f;
           h[10] = e;
           h[19] = t;
-          h[16] = m;
+          h[17] = m;
           h[1] = x ? 18 : 19;
           return cljs$cst$193$recur;
         }
-        return 3 === f ? (f = h[7], f = cljs.core.ex_data(f), f = cljs$cst$236$error.cljs$core$IFn$_invoke$arity$1(f), f = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(f, cljs$cst$237$promise_error), h[2] = f, h[1] = 5, cljs$cst$193$recur) : 12 === f ? (k = h[9], f = cljs.core.subs.cljs$core$IFn$_invoke$arity$2(k, 3), h[2] = f, h[1] = 14, cljs$cst$193$recur) : 2 === f ? (f = h[7], f = h[21], e = h[2], f = e instanceof cljs.core.ExceptionInfo, h[7] = e, h[21] = f, cljs.core.truth_(f) ? h[1] = 3 : h[1] = 4, cljs$cst$193$recur) : 23 === f ? (f = h[23], h[2] = f, h[1] = 24, cljs$cst$193$recur) : 19 === f ? (h[2] = null, h[1] = 20, cljs$cst$193$recur) : 11 === f ? (k = h[9], n = h[2], f = clojure.string.starts_with_QMARK_(k, "dm:"), h[12] = n, h[1] = f ? 12 : 13, cljs$cst$193$recur) : 9 === f ? (h[2] = null, h[1] = 11, cljs$cst$193$recur) : 5 === f ? (f = h[2], cljs.core.truth_(f) ? h[1] = 6 : h[1] = 7, cljs$cst$193$recur) : 14 === f ? (k = h[9], m = h[2], f = cljs.core.deref(paradise.engine.nostr.state._BANG_spaces), f = cljs.core.contains_QMARK_(f, k), h[11] = m, h[1] = f ? 15 : 16, cljs$cst$193$recur) : 26 === f ? (f = h[22], h[2] = f, h[1] = 27, cljs$cst$193$recur) : 16 === f ? (k = h[9], f = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [k], null), h[2] = f, h[1] = 17, cljs$cst$193$recur) : 10 === f ? (f = h[24], f = clojure.string.lower_case(f), h[2] = f, h[1] = 11, cljs$cst$193$recur) : 18 === f ? (f = h[16], k = h[9], e = h[8], m = h[11], n = h[12], p = h[13], q = h[15], r = h[17], f = paradise.engine.nostr.profiles.fetch_profiles_BANG_(f), e = /* @__PURE__ */ (function() {
+        return 3 === f ? (f = h[7], f = cljs.core.ex_data(f), f = cljs$cst$236$error.cljs$core$IFn$_invoke$arity$1(f), f = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(f, cljs$cst$237$promise_error), h[2] = f, h[1] = 5, cljs$cst$193$recur) : 12 === f ? (k = h[9], f = cljs.core.subs.cljs$core$IFn$_invoke$arity$2(k, 3), h[2] = f, h[1] = 14, cljs$cst$193$recur) : 2 === f ? (f = h[7], f = h[21], e = h[2], f = e instanceof cljs.core.ExceptionInfo, h[7] = e, h[21] = f, cljs.core.truth_(f) ? h[1] = 3 : h[1] = 4, cljs$cst$193$recur) : 23 === f ? (f = h[23], h[2] = f, h[1] = 24, cljs$cst$193$recur) : 19 === f ? (h[2] = null, h[1] = 20, cljs$cst$193$recur) : 11 === f ? (k = h[9], n = h[2], f = clojure.string.starts_with_QMARK_(k, "dm:"), h[12] = n, h[1] = f ? 12 : 13, cljs$cst$193$recur) : 9 === f ? (h[2] = null, h[1] = 11, cljs$cst$193$recur) : 5 === f ? (f = h[2], cljs.core.truth_(f) ? h[1] = 6 : h[1] = 7, cljs$cst$193$recur) : 14 === f ? (k = h[9], m = h[2], f = cljs.core.deref(paradise.engine.nostr.state._BANG_spaces), f = cljs.core.contains_QMARK_(f, k), h[11] = m, h[1] = f ? 15 : 16, cljs$cst$193$recur) : 26 === f ? (f = h[22], h[2] = f, h[1] = 27, cljs$cst$193$recur) : 16 === f ? (k = h[9], f = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [k], null), h[2] = f, h[1] = 17, cljs$cst$193$recur) : 10 === f ? (f = h[24], f = clojure.string.lower_case(f), h[2] = f, h[1] = 11, cljs$cst$193$recur) : 18 === f ? (f = h[17], k = h[9], e = h[8], m = h[11], n = h[12], p = h[13], q = h[15], r = h[18], f = paradise.engine.nostr.profiles.fetch_profiles_BANG_(f), e = /* @__PURE__ */ (function() {
           return function(w) {
             return null;
           };
-        })(), f = promesa.core.catch$.cljs$core$IFn$_invoke$arity$2(f, e), f = cljs.core.async.interop.p__GT_c(f), cljs.core.async.impl.ioc_helpers.take_BANG_(h, 21, f)) : 8 === f ? (e = h[8], f = h[24], f = h[2], p = cljs$cst$2409$assignments.cljs$core$IFn$_invoke$arity$2(f, cljs.core.PersistentHashMap.EMPTY), r = cljs$cst$2410$kicked.cljs$core$IFn$_invoke$arity$2(f, cljs.core.PersistentHashSet.EMPTY), e = cljs$cst$1450$bans.cljs$core$IFn$_invoke$arity$2(f, cljs.core.PersistentHashMap.EMPTY), e = cljs.core.keys(e), e = cljs.core.map.cljs$core$IFn$_invoke$arity$2(cljs.core.name, e), q = cljs.core.set(e), e = cljs.core.deref(paradise.engine.nostr.state._BANG_session), e = cljs$cst$1942$pubkey.cljs$core$IFn$_invoke$arity$1(e), h[8] = f, h[13] = p, h[17] = r, h[15] = q, h[24] = e, cljs.core.truth_(null == e) ? h[1] = 9 : h[1] = 10, cljs$cst$193$recur) : null;
+        })(), f = promesa.core.catch$.cljs$core$IFn$_invoke$arity$2(f, e), f = cljs.core.async.interop.p__GT_c(f), cljs.core.async.impl.ioc_helpers.take_BANG_(h, 21, f)) : 8 === f ? (e = h[8], f = h[24], f = h[2], p = cljs$cst$2409$assignments.cljs$core$IFn$_invoke$arity$2(f, cljs.core.PersistentHashMap.EMPTY), r = cljs$cst$2410$kicked.cljs$core$IFn$_invoke$arity$2(f, cljs.core.PersistentHashSet.EMPTY), e = cljs$cst$1450$bans.cljs$core$IFn$_invoke$arity$2(f, cljs.core.PersistentHashMap.EMPTY), e = cljs.core.keys(e), e = cljs.core.map.cljs$core$IFn$_invoke$arity$2(cljs.core.name, e), q = cljs.core.set(e), e = cljs.core.deref(paradise.engine.nostr.state._BANG_session), e = cljs$cst$1942$pubkey.cljs$core$IFn$_invoke$arity$1(e), h[8] = f, h[13] = p, h[18] = r, h[15] = q, h[24] = e, cljs.core.truth_(null == e) ? h[1] = 9 : h[1] = 10, cljs$cst$193$recur) : null;
       };
       return (function() {
         var h = null, f = function() {
@@ -133767,7 +133791,7 @@ paradise.engine.nostr.social.handle_fetch_user_mutuals = function(a2) {
                 null
               );
             };
-          })(), ya = new cljs.core.Delay(ha, null), Ua = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.social", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/social.cljs", 103, 11, cljs$cst$1917$p, cljs$cst$1828$auto, ya, null, 6, null, null, null), ka = cljs.core.PersistentHashMap.fromArrays([cljs$cst$109$status, cljs$cst$1446$mutual_rooms, cljs$cst$1447$mutual_friends], [
+          })(), ya = new cljs.core.Delay(ha, null), Ua = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.social", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/social.cljs", 103, 11, cljs$cst$1917$p, cljs$cst$1828$auto, ya, null, 2, null, null, null), ka = cljs.core.PersistentHashMap.fromArrays([cljs$cst$109$status, cljs$cst$1446$mutual_rooms, cljs$cst$1447$mutual_friends], [
             "success",
             cljs.core.PersistentVector.EMPTY,
             cljs.core.PersistentVector.EMPTY
@@ -134202,7 +134226,7 @@ paradise.engine.nostr.social.handle_search_directory = function(a2) {
                 null
               );
             };
-          })(), N = new cljs.core.Delay(M3, null), P = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.social", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/social.cljs", 201, 11, cljs$cst$1917$p, cljs$cst$1828$auto, N, null, 7, null, null, null);
+          })(), N = new cljs.core.Delay(M3, null), P = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.social", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/social.cljs", 201, 11, cljs$cst$1917$p, cljs$cst$1828$auto, N, null, 3, null, null, null);
           m = [cljs$cst$109$status, cljs$cst$257$msg];
           var Q = K.message;
           e[11] = K;
@@ -134753,7 +134777,7 @@ paradise.engine.nostr.social.handle_search_users = function(a2) {
             return function() {
               return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, ["Nostr search-users failed:", Da], null);
             };
-          })(), Qa = new cljs.core.Delay(Ia, null), ua = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.social", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/social.cljs", 271, 11, cljs$cst$1917$p, cljs$cst$1828$auto, Qa, null, 8, null, null, null), ca = cljs.core.PersistentHashMap.fromArrays([
+          })(), Qa = new cljs.core.Delay(Ia, null), ua = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.social", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/social.cljs", 271, 11, cljs$cst$1917$p, cljs$cst$1828$auto, Qa, null, 4, null, null, null), ca = cljs.core.PersistentHashMap.fromArrays([
             cljs$cst$109$status,
             cljs$cst$1432$users,
             cljs$cst$1433$supports_group_dm_QMARK_,
@@ -135388,7 +135412,7 @@ paradise.engine.nostr.social.handle_create_dm = function(a2) {
             };
           })();
           f = new cljs.core.Delay(f, null);
-          var m = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.social", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/social.cljs", 294, 11, cljs$cst$1917$p, cljs$cst$1828$auto, f, null, 9, null, null, null);
+          var m = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.social", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/social.cljs", 294, 11, cljs$cst$1917$p, cljs$cst$1828$auto, f, null, 5, null, null, null);
           e = [cljs$cst$109$status, cljs$cst$257$msg];
           f = k.message;
           h[12] = k;
@@ -135494,7 +135518,7 @@ paradise.engine.nostr.social.handle_fetch_relationships = function(a2) {
             cljs$cst$1828$auto,
             h,
             null,
-            10,
+            6,
             null,
             null,
             null
@@ -135638,7 +135662,7 @@ paradise.engine.nostr.social.handle_send_friend_request = function(a2) {
           })(), N = new cljs.core.Delay(
             M3,
             null
-          ), P = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.social", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/social.cljs", 328, 11, cljs$cst$1917$p, cljs$cst$1828$auto, N, null, 11, null, null, null);
+          ), P = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.social", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/social.cljs", 328, 11, cljs$cst$1917$p, cljs$cst$1828$auto, N, null, 7, null, null, null);
           k = [cljs$cst$109$status, cljs$cst$257$msg];
           var Q = K.message;
           f[13] = K;
@@ -136076,7 +136100,7 @@ paradise.engine.nostr.social.handle_block_user = function(a2) {
             cljs$cst$1828$auto,
             f,
             null,
-            12,
+            8,
             null,
             null,
             null
@@ -136183,7 +136207,7 @@ paradise.engine.nostr.social.handle_remove_relationship = function(a2) {
             };
           })();
           f = new cljs.core.Delay(f, null);
-          var m = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.social", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/social.cljs", 360, 11, cljs$cst$1917$p, cljs$cst$1828$auto, f, null, 13, null, null, null);
+          var m = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.social", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/social.cljs", 360, 11, cljs$cst$1917$p, cljs$cst$1828$auto, f, null, 9, null, null, null);
           e = [cljs$cst$109$status, cljs$cst$257$msg];
           f = k.message;
           h[12] = k;
@@ -136727,7 +136751,7 @@ paradise.engine.nostr.core.activate_keypair_session_BANG_.cljs$core$IFn$_invoke$
             return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, ["Nostr encrypted search init failed:", u], null);
           }, null),
           null,
-          17,
+          14,
           null,
           null,
           null
@@ -137023,7 +137047,7 @@ paradise.engine.nostr.core.handle_bootstrap = function(a2) {
             return function() {
               return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, ["Nostr bootstrap exception:", pa], null);
             };
-          })(), Ra = new cljs.core.Delay(ta, null), Sa = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$236$error, "paradise.engine.nostr.core", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/core.cljs", 330, 11, cljs$cst$1917$p, cljs$cst$1828$auto, Ra, null, 18, null, null, null);
+          })(), Ra = new cljs.core.Delay(ta, null), Sa = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$236$error, "paradise.engine.nostr.core", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/core.cljs", 330, 11, cljs$cst$1917$p, cljs$cst$1828$auto, Ra, null, 15, null, null, null);
           q = [
             cljs$cst$109$status,
             cljs$cst$257$msg
@@ -137472,7 +137496,7 @@ paradise.engine.nostr.core.handle_login = function(a2) {
             cljs$cst$1828$auto,
             p,
             null,
-            19,
+            16,
             null,
             null,
             null
@@ -137604,7 +137628,7 @@ paradise.engine.nostr.core.handle_login_action = function(a2) {
             cljs$cst$1828$auto,
             e,
             null,
-            20,
+            17,
             null,
             null,
             null
@@ -137956,7 +137980,7 @@ paradise.engine.nostr.core.handle_start_sync = function(a2) {
             return function() {
               return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, ["Nostr start-sync failed:", ua], null);
             };
-          })(), pa = new cljs.core.Delay(ca, null), ta = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$236$error, "paradise.engine.nostr.core", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/core.cljs", 453, 11, cljs$cst$1917$p, cljs$cst$1828$auto, pa, null, 21, null, null, null), Ra = [cljs$cst$109$status, cljs$cst$257$msg], Sa = cljs.core.str.cljs$core$IFn$_invoke$arity$1(ua), gb = cljs.core.PersistentHashMap.fromArrays(Ra, [cljs$cst$236$error, Sa]);
+          })(), pa = new cljs.core.Delay(ca, null), ta = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$236$error, "paradise.engine.nostr.core", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/core.cljs", 453, 11, cljs$cst$1917$p, cljs$cst$1828$auto, pa, null, 18, null, null, null), Ra = [cljs$cst$109$status, cljs$cst$257$msg], Sa = cljs.core.str.cljs$core$IFn$_invoke$arity$1(ua), gb = cljs.core.PersistentHashMap.fromArrays(Ra, [cljs$cst$236$error, Sa]);
           l[20] = ta;
           var Ta = n = l;
           Ta[2] = gb;
@@ -139305,7 +139329,7 @@ paradise.engine.nostr.core.handle_update_profile = function(a2) {
           })(), Jb = new cljs.core.Delay(
             tb,
             null
-          ), Kb = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$236$error, "paradise.engine.nostr.core", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/core.cljs", 605, 11, cljs$cst$1917$p, cljs$cst$1828$auto, Jb, null, 22, null, null, null);
+          ), Kb = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$236$error, "paradise.engine.nostr.core", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/core.cljs", 605, 11, cljs$cst$1917$p, cljs$cst$1828$auto, Jb, null, 19, null, null, null);
           Sa = [cljs$cst$109$status, cljs$cst$257$msg];
           var Qb = wa.message;
           v[42] = wa;
@@ -140417,7 +140441,7 @@ paradise.engine.nostr.core.handle_logout_client = function(a2) {
             };
           })();
           f = new cljs.core.Delay(f, null);
-          f = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$236$error, "paradise.engine.nostr.core", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/core.cljs", 658, 11, cljs$cst$1917$p, cljs$cst$1828$auto, f, null, 23, null, null, null);
+          f = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$236$error, "paradise.engine.nostr.core", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/core.cljs", 658, 11, cljs$cst$1917$p, cljs$cst$1828$auto, f, null, 20, null, null, null);
           e = [cljs$cst$109$status, cljs$cst$257$msg];
           var m = ["error", cljs.core.str.cljs$core$IFn$_invoke$arity$1(k)];
           e = cljs.core.PersistentHashMap.fromArrays(e, m);
@@ -140586,7 +140610,7 @@ paradise.engine.nostr.core.handle_set_presence = function(a2) {
                 B
               ], null);
             };
-          })(), v = new cljs.core.Delay(E, null), A = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.core", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/core.cljs", 694, 11, cljs$cst$1917$p, cljs$cst$1828$auto, v, null, 24, null, null, null), z2 = [cljs$cst$109$status, cljs$cst$257$msg], H = ["error", cljs.core.str.cljs$core$IFn$_invoke$arity$1(B)], J = cljs.core.PersistentHashMap.fromArrays(z2, H);
+          })(), v = new cljs.core.Delay(E, null), A = taoensso.timbre._log_BANG_.cljs$core$IFn$_invoke$arity$14(taoensso.timbre._STAR_config_STAR_, cljs$cst$1558$warn, "paradise.engine.nostr.core", "file:/workspace/Code/Nostr-Engine/src/paradise/engine/nostr/core.cljs", 694, 11, cljs$cst$1917$p, cljs$cst$1828$auto, v, null, 21, null, null, null), z2 = [cljs$cst$109$status, cljs$cst$257$msg], H = ["error", cljs.core.str.cljs$core$IFn$_invoke$arity$1(B)], J = cljs.core.PersistentHashMap.fromArrays(z2, H);
           e[12] = A;
           var G = e;
           G[2] = J;
