@@ -1,0 +1,1 @@
+{:id :nostr-core-settings, :name "Nostr Settings", :description "Armada-inspired Nostr relay manager (NIP-65 / NIP-17 / Blossom), key & signer backup, NIP-51 muted words, and local event cache controls.", :version "0.1.0", :path "plugin.edn", :external-scripts []}

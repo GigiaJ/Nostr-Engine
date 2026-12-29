@@ -1,0 +1,100 @@
+{:abi-version 1
+ :target :wasm-zig
+ :imports [{:clank-name clank.platform.adapters.wasm-guest/host-transport-call
+            :module "paradise_host"
+            :import-name "host_transport_call"
+            :setter-name "clank_set_host_transport_call"
+            :params [{:name "req_ptr", :tag i32, :abi :i32}
+                     {:name "req_len", :tag i32, :abi :i32}
+                     {:name "cb_id", :tag i32, :abi :i32}]
+            :ret-abi :i32}
+           {:clank-name clank.platform.adapters.wasm-guest/host-transport-emit
+            :module "paradise_host"
+            :import-name "host_transport_emit"
+            :setter-name "clank_set_host_transport_emit"
+            :params [{:name "ev_ptr", :tag i32, :abi :i32}
+                     {:name "ev_len", :tag i32, :abi :i32}]
+            :ret-abi :i32}
+           {:clank-name clank.platform.adapters.wasm-guest/host-storage-call
+            :module "paradise_host"
+            :import-name "host_storage_call"
+            :setter-name "clank_set_host_storage_call"
+            :params [{:name "req_ptr", :tag i32, :abi :i32}
+                     {:name "req_len", :tag i32, :abi :i32}
+                     {:name "cb_id", :tag i32, :abi :i32}]
+            :ret-abi :i32}
+           {:clank-name clank.platform.adapters.wasm-guest/host-net-call
+            :module "paradise_host"
+            :import-name "host_net_call"
+            :setter-name "clank_set_host_net_call"
+            :params [{:name "req_ptr", :tag i32, :abi :i32}
+                     {:name "req_len", :tag i32, :abi :i32}
+                     {:name "cb_id", :tag i32, :abi :i32}]
+            :ret-abi :i32}
+           {:clank-name clank.platform.adapters.wasm-guest/host-timer-set
+            :module "paradise_host"
+            :import-name "host_timer_set"
+            :setter-name "clank_set_host_timer_set"
+            :params [{:name "ms", :tag i32, :abi :i32}
+                     {:name "cb_id", :tag i32, :abi :i32}]
+            :ret-abi :i32}
+           {:clank-name clank.platform.adapters.wasm-guest/host-timer-clear
+            :module "paradise_host"
+            :import-name "host_timer_clear"
+            :setter-name "clank_set_host_timer_clear"
+            :params [{:name "timer_id", :tag i32, :abi :i32}]
+            :ret-abi :i32}
+           {:clank-name clank.platform.adapters.wasm-guest/host-now-ms
+            :module "paradise_host"
+            :import-name "host_now_ms"
+            :setter-name "clank_set_host_now_ms"
+            :params []
+            :ret-abi :i64}]
+ :exports [{:clank-name paradise.engine.nostr.wasm-entry/engine-alloc
+            :symbol-name "engine_alloc"
+            :params [{:name "n", :tag i32, :abi :i32}]
+            :ret-abi :i32
+            :fip? false}
+           {:clank-name paradise.engine.nostr.wasm-entry/engine-free
+            :symbol-name "engine_free"
+            :params [{:name "ptr", :tag i32, :abi :i32}
+                     {:name "n", :tag i32, :abi :i32}]
+            :ret-abi :void
+            :fip? false}
+           {:clank-name paradise.engine.nostr.wasm-entry/engine-out-ptr
+            :symbol-name "engine_out_ptr"
+            :params []
+            :ret-abi :i32
+            :fip? false}
+           {:clank-name paradise.engine.nostr.wasm-entry/engine-out-len
+            :symbol-name "engine_out_len"
+            :params []
+            :ret-abi :i32
+            :fip? false}
+           {:clank-name paradise.engine.nostr.wasm-entry/engine-out-reset
+            :symbol-name "engine_out_reset"
+            :params []
+            :ret-abi :void
+            :fip? false}
+           {:clank-name paradise.engine.nostr.wasm-entry/engine-init
+            :symbol-name "engine_init"
+            :params []
+            :ret-abi :i32
+            :fip? false}
+           {:clank-name paradise.engine.nostr.wasm-entry/engine-handle
+            :symbol-name "engine_handle"
+            :params [{:name "req_ptr", :tag i32, :abi :i32}
+                     {:name "req_len", :tag i32, :abi :i32}]
+            :ret-abi :i32
+            :fip? false}
+           {:clank-name paradise.engine.nostr.wasm-entry/engine-on-host-event
+            :symbol-name "engine_on_host_event"
+            :params [{:name "ev_ptr", :tag i32, :abi :i32}
+                     {:name "ev_len", :tag i32, :abi :i32}]
+            :ret-abi :i32
+            :fip? false}
+           {:clank-name paradise.engine.nostr.wasm-entry/engine-dispose
+            :symbol-name "engine_dispose"
+            :params []
+            :ret-abi :i32
+            :fip? false}]}

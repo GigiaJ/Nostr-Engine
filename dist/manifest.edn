@@ -7,7 +7,19 @@
  :deps-sym paradise/nostr-engine
  :config-key "nostr"
  :path "engine-nostr.js"
+ :wasm "./engine-nostr.wasm"
+ :native {:linux-x86_64   "./engine-nostr-linux-x86_64.so"
+          :linux-aarch64  "./engine-nostr-linux-aarch64.so"
+          :windows-x86_64 "./engine-nostr-windows-x86_64.dll"
+          :macos-x86_64   "./engine-nostr-macos-x86_64.dylib"
+          :macos-arm64    "./engine-nostr-macos-arm64.dylib"}
  :i18n "./i18n-nostr.edn"
+ :plugins [{:id               :nostr-core-settings
+            :manifest         "./plugins/nostr-core-settings/manifest.edn"
+            :default-enabled? true}
+           {:id               :nostr-wallet-zaps
+            :manifest         "./plugins/nostr-wallet-zaps/manifest.edn"
+            :default-enabled? false}]
  :shadow-module {:entries [paradise.engine.nostr.core]
                  :web-worker true
                  :depends-on #{:engine}

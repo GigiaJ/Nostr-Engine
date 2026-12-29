@@ -1,0 +1,1 @@
+{:id :nostr-wallet-zaps, :name "Nostr Wallet & Zaps", :description "Armada-inspired Lightning Wallet (NIP-47 Nostr Wallet Connect) and default Zap sats configuration.", :version "0.1.0", :path "plugin.edn", :external-scripts []}
